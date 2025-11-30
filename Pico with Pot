@@ -1,0 +1,35 @@
+// Raspberry Pi Pico W
+// Potentiometer on ADC0 (GPIO 26)
+// LED1 lights at >40%
+// LED2 lights at >80% (LED1 turns off)
+
+const int potPin = 26;      // ADC0 on Pico W
+const int led40 = 16;       // LED for 40%
+const int led80 = 15;       // LED for 80%
+
+void setup() {
+  pinMode(led40, OUTPUT);
+  pinMode(led80, OUTPUT);
+
+  analogReadResolution(12); // Pico W ADC = 0..4095
+}
+
+void loop() {
+  int value = analogRead(potPin);  
+  float percent = (value / 4095.0) * 100.0;
+
+  if (percent >= 80) {
+    digitalWrite(led80, HIGH);
+    digitalWrite(led40, LOW);
+  }
+  else if (percent >= 40) {
+    digitalWrite(led40, HIGH);
+    digitalWrite(led80, LOW);
+  }
+  else {
+    digitalWrite(led40, LOW);
+    digitalWrite(led80, LOW);
+  }
+
+  delay(10);
+}
